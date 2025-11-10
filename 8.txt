@@ -1,0 +1,35 @@
+public static string timeInWords(int h, int m)
+{
+    string[] baseWords = {
+        "zero","one","two","three","four","five","six","seven","eight","nine","ten",
+        "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen",
+        "eighteen","nineteen","twenty"
+    };
+
+    string NumToWords(int n)
+    {
+        if (n <= 20) return baseWords[n];
+        return "twenty " + baseWords[n - 20]; // 21..29
+    }
+
+    string hour = NumToWords(h);
+    int nextHourNum = h == 12 ? 1 : h + 1;
+    string nextHour = NumToWords(nextHourNum);
+
+    if (m == 0)  return $"{hour} o' clock";
+    if (m == 15) return $"quarter past {hour}";
+    if (m == 30) return $"half past {hour}";
+    if (m == 45) return $"quarter to {nextHour}";
+
+    if (m < 30)
+    {
+        string unit = (m == 1) ? "minute" : "minutes";
+        return $"{NumToWords(m)} {unit} past {hour}";
+    }
+    else
+    {
+        int mm = 60 - m;
+        string unit = (mm == 1) ? "minute" : "minutes";
+        return $"{NumToWords(mm)} {unit} to {nextHour}";
+    }
+}

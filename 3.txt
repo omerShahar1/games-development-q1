@@ -1,0 +1,17 @@
+public static int nonDivisibleSubset(int k, List<int> s)
+{
+    int[] freq = new int[k];
+    foreach (var x in s) freq[x % k]++;
+
+    int res = Math.Min(1, freq[0]);          // at most one with remainder 0
+
+    for (int i = 1; i <= k / 2; i++)
+    {
+        if (i == k - i)                      // when k even and i == k/2
+            res += freq[i] > 0 ? 1 : 0;      // pick at most one
+        else
+            res += Math.Max(freq[i], freq[k - i]);
+    }
+
+    return res;
+}

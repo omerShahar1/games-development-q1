@@ -1,0 +1,24 @@
+public static string organizingContainers(List<List<int>> container)
+{
+    int n = container.Count;
+    long[] rows = new long[n];  // total balls per container
+    long[] cols = new long[n];  // total balls per type
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            long v = container[i][j];
+            rows[i] += v;
+            cols[j] += v;
+        }
+    }
+
+    Array.Sort(rows);
+    Array.Sort(cols);
+
+    for (int i = 0; i < n; i++)
+        if (rows[i] != cols[i]) return "Impossible";
+
+    return "Possible";
+}

@@ -1,0 +1,27 @@
+public static int surfaceArea(List<List<int>> A)
+{
+    int H = A.Count, W = A[0].Count;
+    int area = 0;
+
+    for (int i = 0; i < H; i++)
+    {
+        for (int j = 0; j < W; j++)
+        {
+            int h = A[i][j];
+            if (h == 0) continue;
+
+            area += 2; // top and bottom
+
+            int up    = (i > 0)     ? A[i - 1][j] : 0;
+            int down  = (i < H - 1) ? A[i + 1][j] : 0;
+            int left  = (j > 0)     ? A[i][j - 1] : 0;
+            int right = (j < W - 1) ? A[i][j + 1] : 0;
+
+            area += Math.Max(h - up, 0);
+            area += Math.Max(h - down, 0);
+            area += Math.Max(h - left, 0);
+            area += Math.Max(h - right, 0);
+        }
+    }
+    return area;
+}

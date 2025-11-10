@@ -1,0 +1,31 @@
+public static string gridSearch(List<string> G, List<string> P)
+{
+    int R = G.Count, r = P.Count;
+    int C = G[0].Length, c = P[0].Length;
+
+    for (int i = 0; i <= R - r; i++)                 // starting row in G
+    {
+        int start = 0;
+        while (true)
+        {
+            // find next occurrence of first pattern row in this grid row
+            int j = G[i].IndexOf(P[0], start, StringComparison.Ordinal);
+            if (j == -1) break;                     // no more candidates in this row
+
+            bool ok = true;
+            for (int k = 1; k < r; k++)             // check following rows
+            {
+                // must match at the same column j
+                if (G[i + k].IndexOf(P[k], j, StringComparison.Ordinal) != j)
+                {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok) return "YES";
+
+            start = j + 1;                          // look for next occurrence in row i
+        }
+    }
+    return "NO";
+}

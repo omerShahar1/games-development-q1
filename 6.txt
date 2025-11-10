@@ -1,0 +1,25 @@
+public static string encryption(string s)
+{
+    // 1) strip spaces
+    var sb = new StringBuilder(s.Length);
+    foreach (char ch in s)
+        if (ch != ' ') sb.Append(ch);
+
+    string t = sb.ToString();
+    int L = t.Length;
+
+    // 2) grid size
+    int rows = (int)Math.Floor(Math.Sqrt(L));
+    int cols = (int)Math.Ceiling(Math.Sqrt(L));
+    if (rows * cols < L) rows++;   // ensure enough cells, rows <= cols
+
+    // 3) read column-wise
+    var outSb = new StringBuilder();
+    for (int c = 0; c < cols; c++)
+    {
+        if (c > 0) outSb.Append(' ');
+        for (int r = c; r < L; r += cols)
+            outSb.Append(t[r]);
+    }
+    return outSb.ToString();
+}

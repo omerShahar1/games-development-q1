@@ -1,0 +1,18 @@
+public static List<int> climbingLeaderboard(List<int> ranked, List<int> player)
+{
+    // Unique ranked scores in descending order
+    var unique = new List<int>();
+    foreach (var s in ranked)
+        if (unique.Count == 0 || unique[unique.Count - 1] != s)
+            unique.Add(s);
+
+    var ans = new List<int>(player.Count);
+    int i = unique.Count - 1; // start from the lowest unique score
+
+    foreach (var p in player) // player scores are in ascending order
+    {
+        while (i >= 0 && p >= unique[i]) i--;   // climb up while player >= leaderboard score
+        ans.Add(i + 2);                         // rank is index+2 (1-based; -1 -> rank 1)
+    }
+    return ans;
+}
